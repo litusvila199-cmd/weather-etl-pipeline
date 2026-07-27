@@ -47,5 +47,4 @@ def main():
     df.info()
 
 
-if __name__ == "__main__":
-    main()
+

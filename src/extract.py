@@ -15,7 +15,7 @@ def save_raw_data(city, data):
     with open(filename, "w", encoding="utf-8") as f:
         json.dump(data, f, indent=4)
 
-def main():
+def extract_weather():
 
     for city, url in cities.items():
         try:
@@ -27,5 +27,4 @@ def main():
             print(f"Error en {city}: {e}")
 
                 
-if __name__ == "__main__":
-    main()               
+          

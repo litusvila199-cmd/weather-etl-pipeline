@@ -33,6 +33,3 @@ def load_weather(df):
     save_postgres(df)
 
 
-if __name__ == "__main__":
-    df = transform_weather()
-    load_weather(df)        
