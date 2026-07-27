@@ -1,3 +1,4 @@
+from logger import logger
 import requests
 import json
 from config import cities
@@ -22,9 +23,9 @@ def extract_weather():
 
             data = get_weather(url)
             save_raw_data(city, data)
-            print(f"{city} guardado.")
+            logger.info(f"{city} guardado.")
         except requests.RequestException as e:
-            print(f"Error en {city}: {e}")
+            logger.error(f"Error en {city}: {e}")
 
                 
           

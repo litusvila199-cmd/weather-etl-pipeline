@@ -1,3 +1,4 @@
+from logger import logger
 from transform import transform_weather
 from config import db 
 from sqlalchemy import create_engine
@@ -5,7 +6,7 @@ from sqlalchemy import create_engine
 def save_csv(df):
     df.to_csv("data/processed/weather.csv", index=False)
 
-    print("Datos guardados correctamente en data/processed/weather.csv")
+    logger.info("Datos guardados correctamente en data/processed/weather.csv")
 
 def save_postgres(df):
     conection_string = (
@@ -23,7 +24,7 @@ def save_postgres(df):
 
     engine.dispose()
 
-    print("Datos guardados correctamente en PostgreSQL.")
+    logger.info("Datos guardados correctamente en PostgreSQL.")
 
        
 
