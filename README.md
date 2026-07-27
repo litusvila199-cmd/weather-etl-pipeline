@@ -1,101 +1,188 @@
 # 🌦️ Weather ETL Pipeline
 
-An ETL pipeline built with Python that extracts weather data from multiple cities, transforms it using Pandas, and loads the results into both a CSV file and a PostgreSQL database.
+## Overview
 
----
+This project is an ETL (Extract, Transform, Load) pipeline built with Python.
 
-## Features
+The pipeline extracts weather data from the Open-Meteo API, stores the raw JSON files locally and in Amazon S3, transforms the data using pandas, and finally loads the processed data into PostgreSQL while also exporting it as a CSV file.
 
-- Extract weather data from multiple cities.
-- Transform and clean the data.
-- Save the processed data as a CSV file.
-- Load the data into PostgreSQL.
+The project was developed to practice Data Engineering concepts such as ETL pipelines, cloud storage, logging, and database integration.
 
----
+
+## Architecture
+
+```text
+               Open-Meteo API
+                      │
+                      ▼
+          Extract weather data
+                      │
+                      ▼
+         Save raw JSON locally
+                      │
+                      ▼
+          Upload raw data to S3
+                      │
+                      ▼
+      Transform data with pandas
+                      │
+          ┌───────────┴───────────┐
+          ▼                       ▼
+     weather.csv             PostgreSQL
+```
+
+Raw weather data is stored in Amazon S3 to simulate a Data Lake layer before the transformation process.
+
 
 ## Technologies
 
 - Python
-- Pandas
 - Requests
-- SQLAlchemy
+- Pandas
 - PostgreSQL
-- python-dotenv
+- SQLAlchemy
+- SQL
+- Amazon S3
+- Boto3
+- Logging
+- Git
+- GitHub
 
----
+Technology	                Purpose
+
+Python	               Build the ETL pipeline
+Requests	           Extract data from the API
+Pandas	               Transform the data
+Amazon S3	           Store raw weather data
+PostgreSQL	           Store processed data
+SQLAlchemy	           Load data into PostgreSQL
+Boto3	               Upload files to Amazon S3
+
 
 ## Project Structure
 
-```text
-weather-pipeline/
+weather-etl-pipeline/
 │
 ├── data/
 │   ├── raw/
 │   └── processed/
 │
 ├── src/
+│   ├── aws/
+│   │   ├── __init__.py
+│   │   └── s3.py
+│   ├── config.py
 │   ├── extract.py
 │   ├── transform.py
 │   ├── load.py
-│   └── config.py
+│   ├── logger.py
+│   └── main.py
 │
 ├── requirements.txt
+├── README.md
 ├── .gitignore
-└── README.md
-```
+└── .env.example
 
----
 
 ## Installation
 
+### 1. Clone the repository
+
 ```bash
-git clone https://github.com/your-username/weather-pipeline.git
+git clone https://github.com/<your-username>/weather-etl-pipeline.git
+cd weather-etl-pipeline
+```
 
-cd weather-pipeline
+### 2. Create a virtual environment
 
+```bash
 python -m venv .venv
-source .venv/bin/activate
+```
 
+### 3. Activate the virtual environment
+
+**Linux / macOS**
+
+```bash
+source .venv/bin/activate
+```
+
+**Windows**
+
+```bash
+.venv\Scripts\activate
+```
+
+### 4. Install the dependencies
+
+```bash
 pip install -r requirements.txt
 ```
 
----
+### 5. Configure the environment variables
 
-## Environment Variables
-
-Create a `.env` file with your API URLs and PostgreSQL credentials.
+Create a `.env` file from `.env.example` and fill in your own values.
 
 Example:
 
-```env
-URL_BARCELONA=...
-URL_MADRID=...
-URL_PARIS=...
-URL_LONDRES=...
-URL_BERLIN=...
-
-DB_HOST=localhost
-DB_PORT=5432
-DB_NAME=weather_db
-DB_USER=litus
-DB_PASSWORD=your_password
+```bash
+cp .env.example .env
 ```
 
----
+Then edit the `.env` file with:
 
-## Run
+- Open-Meteo API URLs
+- PostgreSQL configuration
+- Amazon S3 bucket name
+
+### 6. Run the pipeline
 
 ```bash
-python src/load.py
+python src/main.py
 ```
 
----
+## Configuration
 
-## Output
+The project uses environment variables stored in a `.env` file.
 
-The pipeline generates:
+| Variable | Description |
+|----------|-------------|
+| URL_BARCELONA | Open-Meteo API URL for Barcelona |
+| URL_MADRID | Open-Meteo API URL for Madrid |
+| URL_PARIS | Open-Meteo API URL for Paris |
+| URL_LONDRES | Open-Meteo API URL for London |
+| URL_BERLIN | Open-Meteo API URL for Berlin |
+| DB_HOST | PostgreSQL host |
+| DB_PORT | PostgreSQL port |
+| DB_NAME | PostgreSQL database name |
+| DB_USER | PostgreSQL username |
+| DB_PASSWORD | PostgreSQL password |
+| S3_BUCKET | Amazon S3 bucket name |
 
-- `data/processed/weather.csv`
-- PostgreSQL table `weather`
 
----
+## Running the Pipeline
+
+Run the pipeline with:
+
+```bash
+python src/main.py
+```
+
+The pipeline performs the following steps:
+
+1. Extract weather data from the Open-Meteo API.
+2. Save the raw JSON files locally.
+3. Upload the raw data to Amazon S3.
+4. Transform the data using pandas.
+5. Export the transformed data to CSV.
+6. Load the processed data into PostgreSQL.
+```
+
+## Future Improvements
+
+- Automate the pipeline with Apache Airflow.
+- Containerize the project using Docker.
+- Store processed data in Parquet format.
+- Implement unit tests.
+- Add CI/CD with GitHub Actions.
+- Integrate additional AWS services such as Glue and Athena.

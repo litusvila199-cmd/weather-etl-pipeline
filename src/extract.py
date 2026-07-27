@@ -36,11 +36,11 @@ def extract_weather():
             )
 
             
-            logger.info(f"{city} guardado.")
+            logger.info(f"{city} guardado localmente.")
             logger.info(f"{city} subido correctamente a S3.")
 
         except requests.RequestException as e:
-            logger.error(f"Error en {city}: {e}")
+            logger.error(f"Error al descargar datos de {city}: {e}")
 
                 
           
