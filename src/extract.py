@@ -1,6 +1,9 @@
+from logger import logger
 import requests
 import json
-from config import cities
+from aws.s3 import upload_file
+from config import cities , s3
+
 
 
 
@@ -15,17 +18,29 @@ def save_raw_data(city, data):
     with open(filename, "w", encoding="utf-8") as f:
         json.dump(data, f, indent=4)
 
-def main():
+    return filename    
+
+def extract_weather():
 
     for city, url in cities.items():
         try:
 
             data = get_weather(url)
-            save_raw_data(city, data)
-            print(f"{city} guardado.")
+
+            file_name = save_raw_data(city, data)
+
+            upload_file(
+                file_name,
+                s3["BUCKET"],
+                f"raw/{city.lower()}.json",
+            )
+
+            
+            logger.info(f"{city} guardado.")
+            logger.info(f"{city} subido correctamente a S3.")
+
         except requests.RequestException as e:
-            print(f"Error en {city}: {e}")
+            logger.error(f"Error en {city}: {e}")
 
                 
-if __name__ == "__main__":
-    main()               
+          

@@ -39,13 +39,7 @@ def transform_weather():
     return df_final
 
 
-def main():
-    df = transform_weather()
-
-    print(df.head())
-    print()
-    df.info()
 
 
-if __name__ == "__main__":
-    main()
+
+
