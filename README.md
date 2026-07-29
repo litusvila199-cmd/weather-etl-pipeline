@@ -2,66 +2,86 @@
 
 ## Overview
 
-This project is an ETL (Extract, Transform, Load) pipeline built with Python.
+This project is an end-to-end ETL (Extract, Transform, Load) pipeline built with Python.
 
-The pipeline extracts weather data from the Open-Meteo API, stores the raw JSON files locally and in Amazon S3, transforms the data using pandas, and finally loads the processed data into PostgreSQL while also exporting it as a CSV file.
+The pipeline extracts weather data from the Open-Meteo API, stores the raw JSON files locally and in Amazon S3, transforms the data using pandas, exports the processed data as a CSV file, and finally loads it into PostgreSQL.
 
-The project was developed to practice Data Engineering concepts such as ETL pipelines, cloud storage, logging, and database integration.
+The workflow is orchestrated with Apache Airflow, simulating a real-world Data Engineering pipeline.
 
+This project was developed to practice Data Engineering concepts including:
 
-## Architecture
+- ETL pipelines
+- Data transformation
+- Cloud storage (Amazon S3)
+- Relational databases (PostgreSQL)
+- Workflow orchestration with Apache Airflow
+- Logging
+- Git & GitHub
+
+---
+
+# Architecture
 
 ```text
-               Open-Meteo API
-                      │
-                      ▼
-          Extract weather data
-                      │
-                      ▼
-         Save raw JSON locally
-                      │
-                      ▼
-          Upload raw data to S3
-                      │
-                      ▼
-      Transform data with pandas
-                      │
-          ┌───────────┴───────────┐
-          ▼                       ▼
-     weather.csv             PostgreSQL
+                    Apache Airflow
+                           │
+                           ▼
+                  Weather ETL Pipeline
+                           │
+                           ▼
+                 Open-Meteo Weather API
+                           │
+                           ▼
+                  Extract Weather Data
+                           │
+                           ▼
+                 Save Raw JSON Locally
+                           │
+                           ▼
+                  Upload JSON to Amazon S3
+                           │
+                           ▼
+              Transform Data with Pandas
+                           │
+               ┌───────────┴───────────┐
+               ▼                       ▼
+         Export CSV             Load into PostgreSQL
 ```
 
-Raw weather data is stored in Amazon S3 to simulate a Data Lake layer before the transformation process.
+The raw weather data is stored in Amazon S3 to simulate a Data Lake layer before being transformed and loaded into PostgreSQL.
 
+---
 
-## Technologies
+# Technologies
 
-- Python
-- Requests
-- Pandas
-- PostgreSQL
-- SQLAlchemy
-- SQL
-- Amazon S3
-- Boto3
-- Logging
-- Git
-- GitHub
+| Technology | Purpose |
+|------------|---------|
+| Python | Build the ETL pipeline |
+| Requests | Extract data from the API |
+| Pandas | Transform the data |
+| PostgreSQL | Store processed weather data |
+| SQLAlchemy | Connect Python with PostgreSQL |
+| SQL | Query the database |
+| Amazon S3 | Store raw JSON files |
+| Boto3 | Upload files to S3 |
+| Apache Airflow | Orchestrate the ETL workflow |
+| Logging | Monitor pipeline execution |
+| Git | Version control |
+| GitHub | Host the project |
 
-Technology	                Purpose
+---
 
-Python	               Build the ETL pipeline
-Requests	           Extract data from the API
-Pandas	               Transform the data
-Amazon S3	           Store raw weather data
-PostgreSQL	           Store processed data
-SQLAlchemy	           Load data into PostgreSQL
-Boto3	               Upload files to Amazon S3
+# Project Structure
 
-
-## Project Structure
-
+```text
 weather-etl-pipeline/
+│
+├── airflow/
+│   ├── dags/
+│   │   └── weather_dag.py
+│   ├── logs/
+│   ├── airflow.cfg
+│   └── airflow.db
 │
 ├── data/
 │   ├── raw/
@@ -82,107 +102,174 @@ weather-etl-pipeline/
 ├── README.md
 ├── .gitignore
 └── .env.example
+```
 
+---
 
-## Installation
+# Installation
 
-### 1. Clone the repository
+## 1. Clone the repository
 
 ```bash
 git clone https://github.com/<your-username>/weather-etl-pipeline.git
+
 cd weather-etl-pipeline
 ```
 
-### 2. Create a virtual environment
+---
+
+## 2. Create a virtual environment
 
 ```bash
 python -m venv .venv
 ```
 
-### 3. Activate the virtual environment
+---
 
-**Linux / macOS**
+## 3. Activate the virtual environment
+
+### Linux / macOS
 
 ```bash
 source .venv/bin/activate
 ```
 
-**Windows**
+### Windows
 
 ```bash
 .venv\Scripts\activate
 ```
 
-### 4. Install the dependencies
+---
+
+## 4. Install the dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### 5. Configure the environment variables
+---
 
-Create a `.env` file from `.env.example` and fill in your own values.
+## 5. Configure environment variables
 
-Example:
+Create a `.env` file from the provided example.
 
 ```bash
 cp .env.example .env
 ```
 
-Then edit the `.env` file with:
+Configure:
 
 - Open-Meteo API URLs
-- PostgreSQL configuration
-- Amazon S3 bucket name
+- PostgreSQL credentials
+- Amazon S3 bucket
+- AWS credentials
 
-### 6. Run the pipeline
+---
 
-```bash
-python src/main.py
-```
-
-## Configuration
-
-The project uses environment variables stored in a `.env` file.
+# Environment Variables
 
 | Variable | Description |
 |----------|-------------|
-| URL_BARCELONA | Open-Meteo API URL for Barcelona |
-| URL_MADRID | Open-Meteo API URL for Madrid |
-| URL_PARIS | Open-Meteo API URL for Paris |
-| URL_LONDRES | Open-Meteo API URL for London |
-| URL_BERLIN | Open-Meteo API URL for Berlin |
+| URL_BARCELONA | Weather API URL |
+| URL_MADRID | Weather API URL |
+| URL_PARIS | Weather API URL |
+| URL_LONDON | Weather API URL |
+| URL_BERLIN | Weather API URL |
 | DB_HOST | PostgreSQL host |
 | DB_PORT | PostgreSQL port |
-| DB_NAME | PostgreSQL database name |
-| DB_USER | PostgreSQL username |
-| DB_PASSWORD | PostgreSQL password |
-| S3_BUCKET | Amazon S3 bucket name |
+| DB_NAME | Database name |
+| DB_USER | Database user |
+| DB_PASSWORD | Database password |
+| S3_BUCKET | Amazon S3 bucket |
 
+---
 
-## Running the Pipeline
+# Running the Pipeline
 
-Run the pipeline with:
+The project can be executed in two different ways.
+
+## Option 1 — Run manually
 
 ```bash
 python src/main.py
 ```
 
-The pipeline performs the following steps:
+The pipeline will:
 
 1. Extract weather data from the Open-Meteo API.
 2. Save the raw JSON files locally.
-3. Upload the raw data to Amazon S3.
+3. Upload the raw files to Amazon S3.
 4. Transform the data using pandas.
-5. Export the transformed data to CSV.
+5. Export the processed data as CSV.
 6. Load the processed data into PostgreSQL.
+
+---
+
+## Option 2 — Run with Apache Airflow
+
+Initialize Airflow (first time only):
+
+```bash
+airflow db migrate
 ```
 
-## Future Improvements
+Start Airflow:
 
-- Automate the pipeline with Apache Airflow.
-- Containerize the project using Docker.
+```bash
+airflow standalone
+```
+
+Open your browser:
+
+```
+http://localhost:8080
+```
+
+Run the DAG:
+
+```
+weather_etl_pipeline
+```
+
+The DAG executes the complete ETL pipeline automatically.
+
+---
+
+# Output
+
+After execution, the project generates:
+
+- Raw JSON files
+- Raw data stored in Amazon S3
+- Processed CSV file
+- PostgreSQL table containing the transformed weather data
+- Airflow execution logs
+
+---
+
+# Future Improvements
+
+- Split the Airflow DAG into multiple tasks (Extract, Transform and Load).
+- Containerize the project with Docker and Docker Compose.
 - Store processed data in Parquet format.
-- Implement unit tests.
-- Add CI/CD with GitHub Actions.
-- Integrate additional AWS services such as Glue and Athena.
+- Add automated unit tests.
+- Implement CI/CD with GitHub Actions.
+- Integrate AWS Glue for data processing.
+- Load analytical data into Amazon Redshift.
+- Monitor the pipeline with CloudWatch.
+
+---
+
+# Learning Objectives
+
+This project was created to practice the following Data Engineering skills:
+
+- Building ETL pipelines
+- Working with REST APIs
+- Data transformation using pandas
+- Loading data into PostgreSQL
+- Uploading data to Amazon S3
+- Workflow orchestration with Apache Airflow
+- Managing Python projects
+- Using Git and GitHub for version control

@@ -1,8 +1,8 @@
-from logger import logger
+from src.logger import logger
 import requests
 import json
-from aws.s3 import upload_file
-from config import cities , s3
+from src.aws.s3 import upload_file
+from src.config import cities , s3
 
 
 

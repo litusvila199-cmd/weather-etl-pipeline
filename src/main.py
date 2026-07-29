@@ -1,7 +1,7 @@
-from logger import logger
-from extract import extract_weather
-from transform import transform_weather
-from load import load_weather
+from src.logger import logger
+from src.extract import extract_weather
+from src.transform import transform_weather
+from src.load import load_weather
 
 def main():
 
