@@ -15,3 +15,14 @@ data/processed/*
 
 # macOS
 .DS_Store
+
+# Airflow
+airflow/logs/
+airflow/airflow.db
+airflow/airflow.db-shm
+airflow/airflow.db-wal
+airflow/simple_auth_manager_passwords.json.generated
+airflow/airflow.cfg
+
+
+iniciar_airflow.sh
